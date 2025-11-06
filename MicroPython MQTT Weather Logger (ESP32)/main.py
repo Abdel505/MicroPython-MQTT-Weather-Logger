@@ -23,11 +23,12 @@ from machine import Pin
 import dht
 import ujson
 from umqtt.simple import MQTTClient
+import ssl
 
 # --- MQTT Configuration ---
 # MUST match your Node-RED setup
 MQTT_BROKER    = "broker.emqx.io"
-MQTT_PORT      = 1883
+MQTT_PORT      = 8883 #encrypted port
 MQTT_TOPIC     = "pico/weather"
 MQTT_CLIENT_ID = "pi_pico_wokwi_123"
 # --- FIX: Define User and Password (even if blank) ---
@@ -46,7 +47,7 @@ while not sta_if.isconnected():
 print(" Connected!")
 
 print("Connecting to MQTT server... ", end="")
-client = MQTTClient(MQTT_CLIENT_ID, MQTT_BROKER,port=MQTT_PORT, user=MQTT_USER, password=MQTT_PASSWORD)
+client = MQTTClient(MQTT_CLIENT_ID, MQTT_BROKER,port=MQTT_PORT, user=MQTT_USER, password=MQTT_PASSWORD, ssl=True)
 client.connect()
 
 print("Connected!")

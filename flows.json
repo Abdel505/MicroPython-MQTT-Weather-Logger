@@ -97,10 +97,11 @@
         "type": "mqtt-broker",
         "name": "EMQX Broker",
         "broker": "broker.emqx.io",
-        "port": 1883,
+        "port": "8883",
+        "tls": "806686606557328c",
         "clientid": "",
         "autoConnect": true,
-        "usetls": false,
+        "usetls": true,
         "protocolVersion": 4,
         "keepalive": 60,
         "cleansession": true,
@@ -135,6 +136,20 @@
         "className": ""
     },
     {
+        "id": "806686606557328c",
+        "type": "tls-config",
+        "name": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
         "id": "89c2e9841f4482fd",
         "type": "ui_tab",
         "name": "My Home",
@@ -143,7 +158,7 @@
         "hidden": false
     },
     {
-        "id": "7ecfb51ea41631a1",
+        "id": "22d3bf6a2526a142",
         "type": "global-config",
         "env": [],
         "modules": {
